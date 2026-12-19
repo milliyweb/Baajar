@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bajar</title>
+    <meta name="description" content="Bajar - vazifalarni qo'shish, tahrirlash, toifalash va muhimlik bo'yicha saralash uchun reja daftari.">
+    <meta name="theme-color" content="#0a1020">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bajar">
+    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:title" content="Bajar">
+    <meta property="og:description" content="Vazifalarni qo'shing, toifalang, muhimlik bo'yicha saralang va bajarilganini belgilang.">
+    <meta property="og:url" content="https://github.com/milliyweb/Bajar.git">
+    <meta property="og:image" content="https://github.com/milliyweb/Bajar.git/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bajar - kundalik vazifalar rejasi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bajar">
+    <meta name="twitter:description" content="Vazifalarni qo'shing, toifalang, muhimlik bo'yicha saralang va bajarilganini belgilang.">
+    <meta name="twitter:image" content="https://github.com/milliyweb/Bajar.git/og-image.png">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="imgs/icon.png">
+  </head>
+  <body>
+    <div id="loader">
+      <div class="load-box">
+        <h2 class="load-name">Bajar</h2>
+        <div class="row r1">
+          <span class="box"><i class="fa-solid fa-check"></i></span>
+          <span class="line"><span class="fill"></span></span>
+        </div>
+        <div class="row r2">
+          <span class="box"><i class="fa-solid fa-check"></i></span>
+          <span class="line"><span class="fill"></span></span>
+        </div>
+        <div class="row r3">
+          <span class="box"><i class="fa-solid fa-check"></i></span>
+          <span class="line"><span class="fill"></span></span>
+        </div>
+        <div class="percent"></div>
+      </div>
+    </div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <canvas id="trail"></canvas>
+    <div id="pen"><i class="fa-solid fa-book-bookmark"></i></div>
+    <header id="header">
+      <a class="logo" href="#">
+        <i class="fa-solid fa-list-check"></i>
+        Bajar
+      </a>
+      <nav id="nav">
+        <a href="#imkon" onclick="toggleMenu('nav')">Imkoniyatlar</a>
+        <a href="#sinov" onclick="toggleMenu('nav')">Sinab ko'ring</a>
+        <a href="#jarayon" onclick="toggleMenu('nav')">Jarayon</a>
+        <a href="#savol" onclick="toggleMenu('nav')">Savollar</a>
+        <a href="#aloqa" onclick="toggleMenu('nav')">Aloqa</a>
+      </nav>
+      <div class="head-r">
+        <a class="go" href="#sinov">Boshlash</a>
+        <button class="burger" onclick="toggleMenu('nav')"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-l">
+          <span class="pill">Vazifalar daftari / 2027 rejasi uchun</span>
+          <h1>Ishlarni <span class="g">tartibga</span> soling, <span class="o">bajaring</span></h1>
+          <p>Vazifa qo'shing, toifasini va muhimligini belgilang, muddat bo'yicha saralang. Hammasi brauzeringizda saqlanadi, hisob ochish shart emas.</p>
+          <div class="cta">
+            <a class="go" href="#sinov"><i class="fa-solid fa-play"></i>Hozir sinab ko'ring</a>
+            <a class="ghost" href="#jarayon">Qanday ishlaydi</a>
+          </div>
+          <div class="facts">
+            <div><b>4</b><span>toifa</span></div>
+            <div><b>3</b><span>muhimlik darajasi</span></div>
+            <div><b>0 so'm</b><span>to'lovsiz</span></div>
+          </div>
+        </div>
+        <div class="hero-r">
+          <div class="orb"></div>
+          <div class="fl f1" data-p="Yuqori">
+            <span class="tk"><i class="fa-solid fa-check"></i></span>
+            <div>
+              <b>Hisobotni yuborish</b>
+              <small>Ish / 22.12</small>
+            </div>
+            <em class="level">Yuqori</em>
+          </div>
+          <div class="fl f2">
+            <b>Ingliz tili, 40-dars</b>
+            <small>O'qish / 64% tayyor</small>
+            <div class="meter"><span style="width: 64%"></span></div>
+          </div>
+          <div class="fl f3">
+            <span class="tk"><i class="fa-solid fa-fire"></i></span>
+            <div>
+              <b>Bugun 7 ta vazifa</b>
+              <small>5 tasi bajarildi</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="strip">
+        <div class="strip-in">
+          <div class="grp">
+            <span><i class="fa-solid fa-briefcase"></i>Ish</span>
+            <span><i class="fa-solid fa-book-open"></i>O'qish</span>
+            <span><i class="fa-solid fa-house"></i>Uy</span>
+            <span><i class="fa-solid fa-heart-pulse"></i>Sog'liq</span>
+            <span><i class="fa-solid fa-calendar-day"></i>Muddat</span>
+            <span><i class="fa-solid fa-flag"></i>Muhimlik</span>
+            <span><i class="fa-solid fa-circle-check"></i>Bajarildi</span>
+          </div>
+          <div class="grp">
+            <span><i class="fa-solid fa-briefcase"></i>Ish</span>
+            <span><i class="fa-solid fa-book-open"></i>O'qish</span>
+            <span><i class="fa-solid fa-house"></i>Uy</span>
+            <span><i class="fa-solid fa-heart-pulse"></i>Sog'liq</span>
+            <span><i class="fa-solid fa-calendar-day"></i>Muddat</span>
+            <span><i class="fa-solid fa-flag"></i>Muhimlik</span>
+            <span><i class="fa-solid fa-circle-check"></i>Bajarildi</span>
+          </div>
+        </div>
+      </div>
+      <section class="sec" id="imkon">
+        <span class="pill rv">01 / Imkoniyatlar</span>
+        <h2 class="rv">Daftarda kerakli narsaning hammasi bor</h2>
+        <div class="bento">
+          <article class="bc ba rv" tabindex="0">
+            <span class="ic"><i class="fa-solid fa-layer-group"></i></span>
+            <h3>Toifalar</h3>
+            <p>Har vazifani ish, o'qish, uy yoki sog'liq toifasiga joylang. Keyin bitta bosishda faqat kerakli toifani ko'ring.</p>
+            <div class="tags">
+              <span>Ish</span>
+              <span>O'qish</span>
+              <span>Uy</span>
+              <span>Sog'liq</span>
+            </div>
+          </article>
+          <article class="bc bb rv" tabindex="0">
+            <span class="ic"><i class="fa-solid fa-flag"></i></span>
+            <h3>Muhimlik</h3>
+            <div class="dots">
+              <i class="d1"></i>
+              <i class="d2"></i>
+              <i class="d3"></i>
+            </div>
+          </article>
+          <article class="bc bcc rv" tabindex="0">
+            <span class="ic"><i class="fa-solid fa-calendar-day"></i></span>
+            <h3>Muddat</h3>
+            <b class="date">22.12</b>
+          </article>
+          <article class="bc bd rv" tabindex="0">
+            <span class="ic"><i class="fa-solid fa-arrow-down-wide-short"></i></span>
+            <h3>Saralash</h3>
+            <p>Bajarilmagani yuqorida, muddati yaqini birinchi.</p>
+          </article>
+          <article class="bc be rv" tabindex="0">
+            <span class="ic"><i class="fa-solid fa-floppy-disk"></i></span>
+            <h3>Xotira</h3>
+            <p>Sahifani yopsangiz ham ro'yxat joyida qoladi.</p>
+          </article>
+          <article class="bc bf rv" tabindex="0">
+            <span class="ic"><i class="fa-solid fa-chart-simple"></i></span>
+            <h3>Jarayon ko'rsatkichi</h3>
+            <p>Nechta vazifa bajarilganini doim ko'rib turasiz.</p>
+            <div class="live"><span></span></div>
+          </article>
+        </div>
+      </section>
+      <section class="sec" id="sinov">
+        <span class="pill rv">02 / Sinab ko'ring</span>
+        <h2 class="rv">Daftar shu yerning o'zida ishlaydi</h2>
+        <div class="demo rv">
+          <aside class="side">
+            <b class="big" id="pct">0 / 0 bajarildi</b>
+            <div class="meter"><span id="bar"></span></div>
+            <div class="cats">
+              <button class="on" data-k="c" data-v="all" onclick="setFilter(this)"><i class="fa-solid fa-layer-group"></i>Hammasi</button>
+              <button data-k="c" data-v="Ish" onclick="setFilter(this)"><i class="fa-solid fa-briefcase"></i>Ish</button>
+              <button data-k="c" data-v="O'qish" onclick="setFilter(this)"><i class="fa-solid fa-book-open"></i>O'qish</button>
+              <button data-k="c" data-v="Uy" onclick="setFilter(this)"><i class="fa-solid fa-house"></i>Uy</button>
+              <button data-k="c" data-v="Sog'liq" onclick="setFilter(this)"><i class="fa-solid fa-heart-pulse"></i>Sog'liq</button>
+            </div>
+          </aside>
+          <div class="board">
+            <div class="tools">
+              <div class="chips">
+                <span class="lbl">Holat</span>
+                <button class="on" data-k="s" data-v="all" onclick="setFilter(this)">Hammasi</button>
+                <button data-k="s" data-v="active" onclick="setFilter(this)">Faol</button>
+                <button data-k="s" data-v="done" onclick="setFilter(this)">Bajarilgan</button>
+              </div>
+              <button class="go" onclick="openForm(0)"><i class="fa-solid fa-plus"></i>Yangi vazifa</button>
+            </div>
+            <div class="chips">
+              <span class="lbl">Muhimlik</span>
+              <button class="on" data-k="p" data-v="all" onclick="setFilter(this)">Hammasi</button>
+              <button data-k="p" data-v="Yuqori" onclick="setFilter(this)">Yuqori</button>
+              <button data-k="p" data-v="Orta" onclick="setFilter(this)">Orta</button>
+              <button data-k="p" data-v="Past" onclick="setFilter(this)">Past</button>
+            </div>
+            <ul id="list" class="list"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="sec" id="jarayon">
+        <div class="split">
+          <div class="stick">
+            <span class="pill rv">03 / Jarayon</span>
+            <h2 class="rv">To'rt qadamda reja tayyor</h2>
+            <p class="rv">Murakkab sozlamalar yo'q. Birinchi vazifani yarim daqiqada yozasiz, qolganini daftarning o'zi tartiblaydi.</p>
+            <a class="go rv" href="#sinov">Birinchi vazifani yozing</a>
+          </div>
+          <div class="steps">
+            <article class="step rv" tabindex="0">
+              <b class="no">01</b>
+              <div>
+                <h3>Vazifani yozing</h3>
+                <p>Qisqa nom yetarli: "Shartnomani imzolash" yoki "Dorixonaga borish".</p>
+              </div>
+            </article>
+            <article class="step rv" tabindex="0">
+              <b class="no">02</b>
+              <div>
+                <h3>Toifa va muhimlikni tanlang</h3>
+                <p>Ish, o'qish, uy yoki sog'liq. Muhimlik uch darajali: yuqori, o'rta, past. Chap chetdagi rang shuni ko'rsatadi.</p>
+              </div>
+            </article>
+            <article class="step rv" tabindex="0">
+              <b class="no">03</b>
+              <div>
+                <h3>Muddat qo'ying</h3>
+                <p>Ro'yxat muddat bo'yicha o'zi saralanadi, shoshilinchi tepada turadi.</p>
+              </div>
+            </article>
+            <article class="step rv" tabindex="0">
+              <b class="no">04</b>
+              <div>
+                <h3>Bajarilganini belgilang</h3>
+                <p>Doirani bosing, vazifa o'chadi va jarayon ko'rsatkichi o'sadi. Xato qilsangiz qayta bosing yoki tahrirlang.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="sec" id="fikr">
+        <span class="pill rv">04 / Fikrlar</span>
+        <h2 class="rv">Foydalanuvchilar nima deydi</h2>
+        <div class="reel">
+          <div class="reel-in">
+            <article class="say" tabindex="0">
+              <p>Ertalab ro'yxatni ochaman, nima birinchi kerakligi darrov ko'rinadi. Qog'oz daftarga qaytmayman.</p>
+              <b>Dilshod Karimov</b>
+              <span>Dasturchi, Toshkent</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Imtihon oldidan mavzularni toifaga ajratib chiqdim. Muddat bo'yicha saralash juda qo'l keldi.</p>
+              <b>Malika Yusupova</b>
+              <span>Talaba, Samarqand</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Jamoa ishlarini kuzatish uchun foydalanaman. Rangli chiziq muhimlarini bir qarashda ajratadi.</p>
+              <b>Sardor Aliyev</b>
+              <span>Loyiha rahbari, Namangan</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Bemorlarga qo'ng'iroqlar va hisobotlar bir joyda. Ortiqcha tugmalar yo'qligi yoqadi.</p>
+              <b>Nilufar Rahimova</b>
+              <span>Shifokor, Buxoro</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Ertalab ro'yxatni ochaman, nima birinchi kerakligi darrov ko'rinadi. Qog'oz daftarga qaytmayman.</p>
+              <b>Dilshod Karimov</b>
+              <span>Dasturchi, Toshkent</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Imtihon oldidan mavzularni toifaga ajratib chiqdim. Muddat bo'yicha saralash juda qo'l keldi.</p>
+              <b>Malika Yusupova</b>
+              <span>Talaba, Samarqand</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Jamoa ishlarini kuzatish uchun foydalanaman. Rangli chiziq muhimlarini bir qarashda ajratadi.</p>
+              <b>Sardor Aliyev</b>
+              <span>Loyiha rahbari, Namangan</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Bemorlarga qo'ng'iroqlar va hisobotlar bir joyda. Ortiqcha tugmalar yo'qligi yoqadi.</p>
+              <b>Nilufar Rahimova</b>
+              <span>Shifokor, Buxoro</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Ertalab ro'yxatni ochaman, nima birinchi kerakligi darrov ko'rinadi. Qog'oz daftarga qaytmayman.</p>
+              <b>Dilshod Karimov</b>
+              <span>Dasturchi, Toshkent</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Imtihon oldidan mavzularni toifaga ajratib chiqdim. Muddat bo'yicha saralash juda qo'l keldi.</p>
+              <b>Malika Yusupova</b>
+              <span>Talaba, Samarqand</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Jamoa ishlarini kuzatish uchun foydalanaman. Rangli chiziq muhimlarini bir qarashda ajratadi.</p>
+              <b>Sardor Aliyev</b>
+              <span>Loyiha rahbari, Namangan</span>
+            </article>
+            <article class="say" tabindex="0">
+              <p>Bemorlarga qo'ng'iroqlar va hisobotlar bir joyda. Ortiqcha tugmalar yo'qligi yoqadi.</p>
+              <b>Nilufar Rahimova</b>
+              <span>Shifokor, Buxoro</span>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="sec" id="savol">
+        <div class="qa">
+          <div>
+            <span class="pill rv">05 / Savollar</span>
+            <h2 class="rv">Ko'p so'raladigan savollar</h2>
+          </div>
+          <div class="faq rv">
+            <details name="faq" open>
+              <summary>Vazifalar qayerda saqlanadi?</summary>
+              <p>Brauzeringizning localStorage xotirasida. Ma'lumot serverga yuborilmaydi va faqat shu qurilmada turadi.</p>
+            </details>
+            <details name="faq">
+              <summary>Boshqa telefonda ham ko'rinadimi?</summary>
+              <p>Yo'q, har qurilmaning o'z ro'yxati bo'ladi. Bir qurilmadan ikkinchisiga o'tkazish hozircha yo'q.</p>
+            </details>
+            <details name="faq">
+              <summary>Vazifani tahrirlash mumkinmi?</summary>
+              <p>Ha. Qalam tugmasini bosing, nomi, toifasi, muhimligi va muddatini o'zgartirib saqlang.</p>
+            </details>
+            <details name="faq">
+              <summary>O'chirilgan vazifani qaytarib bo'ladimi?</summary>
+              <p>Yo'q, o'chirish darrov amalga oshadi. Tugatmoqchi bo'lmasangiz, o'chirmasdan bajarilgan deb belgilang.</p>
+            </details>
+            <details name="faq">
+              <summary>Brauzer tarixini tozalasam nima bo'ladi?</summary>
+              <p>Sayt ma'lumotlari tozalansa, ro'yxat ham o'chadi. Muhim ishlarni vaqti-vaqti bilan boshqa joyga ko'chirib qo'ying.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="sec" id="aloqa">
+        <div class="talk">
+          <div>
+            <span class="pill rv">06 / Aloqa</span>
+            <h2 class="rv">Savol yoki taklifingiz bormi?</h2>
+            <ul class="info rv">
+              <li><i class="fa-solid fa-phone"></i>+998 71 200 14 08</li>
+              <li><i class="fa-solid fa-location-dot"></i>Toshkent, Amir Temur ko'chasi 108</li>
+              <li><i class="fa-solid fa-clock"></i>Du-Ju, 09:00 - 18:00</li>
+            </ul>
+            <a class="ghost rv" href="https://www.google.com/maps/search/?api=1&query=Amir+Temur+108+Toshkent" target="_blank" rel="noopener">Xaritada ochish</a>
+          </div>
+          <form class="fm rv" onsubmit="event.preventDefault(); showMessage('Xabaringiz yuborildi, tez orada bog\'lanamiz', 'success'); this.reset()">
+            <label>
+              Ismingiz
+              <input name="n" required maxlength="40" placeholder="Masalan, Aziza">
+            </label>
+            <label>
+              Telefon
+              <input type="tel" name="p" required placeholder="+998 90 123 45 67">
+            </label>
+            <label>
+              Qulay sana
+              <input type="date" name="d" required>
+            </label>
+            <label>
+              Xabar
+              <textarea name="m" rows="3" required maxlength="300" placeholder="Savolingizni yozing"></textarea>
+            </label>
+            <button class="go wide" type="submit">Yuborish</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="fgrid">
+        <div>
+          <a class="logo" href="#">
+            <i class="fa-solid fa-list-check"></i>
+            Bajar
+          </a>
+          <p>Kundalik vazifalar uchun oddiy reja daftari. Yozing, toifalang, bajaring.</p>
+        </div>
+        <div>
+          <h4>Sahifa</h4>
+          <a href="#imkon">Imkoniyatlar</a>
+          <a href="#sinov">Sinab ko'ring</a>
+          <a href="#jarayon">Jarayon</a>
+          <a href="#fikr">Fikrlar</a>
+        </div>
+        <div>
+          <h4>Yordam</h4>
+          <a href="#savol">Savollar</a>
+          <a href="#aloqa">Aloqa</a>
+        </div>
+        <div>
+          <h4>Bog'lanish</h4>
+          <a href="tel:+998712001408">+998 71 200 14 08</a>
+          <a href="mailto:salom@bajar.uz">salom@bajar.uz</a>
+          <div class="social">
+            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2026 Bajar. Barcha huquqlar himoyalangan.</div>
+    </footer>
+    <aside id="drawer" class="drawer">
+      <div class="drawer-top">
+        <h2>Vazifa</h2>
+        <button class="mini" onclick="toggleMenu('drawer')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form" onsubmit="submitTask(event)">
+        <label>
+          Nomi
+          <input name="t" required maxlength="70" placeholder="Masalan, shartnomani imzolash">
+        </label>
+        <label>
+          Toifa
+          <select name="c">
+            <option>Ish</option>
+            <option>O'qish</option>
+            <option>Uy</option>
+            <option>Sog'liq</option>
+          </select>
+        </label>
+        <label>
+          Muhimlik
+          <select name="p">
+            <option>Yuqori</option>
+            <option selected>Orta</option>
+            <option>Past</option>
+          </select>
+        </label>
+        <label>
+          Muddat
+          <input type="date" name="d" required>
+        </label>
+        <button class="go wide" type="submit">Saqlash</button>
+      </form>
+    </aside>
+    <div id="overlay" onclick="toggleMenu('drawer')"></div>
+    <div id="notes"></div>
+    <script src="main.js"></script>
+  </body>
+</html>
